@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Framd — Your best photos, delivered.</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0D1B2A;
+    --navy2: #112236;
+    --navy3: #1A3050;
+    --steel: #2A4A6B;
+    --mid: #8AA8C8;
+    --light: #C8DCF0;
+    --cream: #EEF4FB;
+    --accent: #5B9BD5;
+    --accent2: #7AB8F5;
+    --border: #1E3A5A;
+    --white: #FFFFFF;
+  }
+  body { font-family: 'Georgia', serif; background: var(--navy); color: var(--cream); }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 60px; border-bottom: 1px solid var(--border);
+    background: var(--navy); position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-size: 22px; letter-spacing: 2px; font-weight: normal; color: var(--white); }
+  .logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 32px; font-family: 'Arial', sans-serif; font-size: 13px; letter-spacing: 1px; color: var(--mid); }
+  .nav-links a:hover { color: var(--accent2); }
+  .nav-cta {
+    background: var(--accent); color: white; padding: 10px 22px;
+    font-family: 'Arial', sans-serif; font-size: 12px; letter-spacing: 1.5px;
+    border: none; cursor: pointer; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent2); }
+
+  /* HERO */
+  .hero {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 90px 40px 80px; background: linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%);
+  }
+  .hero-eyebrow {
+    font-family: 'Arial', sans-serif; font-size: 11px; letter-spacing: 3px;
+    color: var(--accent2); text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 6vw, 72px); font-weight: normal; line-height: 1.15;
+    max-width: 760px; margin-bottom: 24px; color: var(--white);
+  }
+  .hero h1 em { font-style: italic; color: var(--accent2); }
+  .hero p {
+    font-family: 'Arial', sans-serif; font-size: 16px; line-height: 1.7;
+    color: var(--mid); max-width: 480px; margin-bottom: 44px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    background: var(--accent); color: white; padding: 16px 36px;
+    font-family: 'Arial', sans-serif; font-size: 13px; letter-spacing: 1.5px;
+    border: none; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--light); padding: 16px 36px;
+    font-family: 'Arial', sans-serif; font-size: 13px; letter-spacing: 1.5px;
+    border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent2); }
+
+  /* PHOTO MOCKUP */
+  .mockup-section { background: var(--navy2); padding: 60px 40px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .mockup-inner { max-width: 900px; margin: 0 auto; }
+  .mockup-label {
+    font-family: 'Arial', sans-serif; font-size: 11px; letter-spacing: 3px;
+    color: var(--mid); text-transform: uppercase; text-align: center; margin-bottom: 36px;
+  }
+  .photo-grid {
+    display: flex; gap: 16px; justify-content: center; align-items: flex-end; flex-wrap: wrap;
+  }
+  .photo-card {
+    background: var(--navy3); padding: 10px 10px 28px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease; position: relative;
+  }
+  .photo-card:hover { transform: translateY(-6px) rotate(0deg) !important; }
+  .photo-card:nth-child(1) { transform: rotate(-2.5deg); }
+  .photo-card:nth-child(2) { transform: rotate(1deg); }
+  .photo-card:nth-child(3) { transform: rotate(-1deg); }
+  .photo-card:nth-child(4) { transform: rotate(2deg); }
+  .photo-card:nth-child(5) { transform: rotate(-1.5deg); }
+  .photo-img { width: 140px; height: 196px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+  .photo-gradient-1 { background: linear-gradient(135deg, #1A3A5C 0%, #2E6090 100%); }
+  .photo-gradient-2 { background: linear-gradient(135deg, #1A4A5C 0%, #2E7A90 100%); }
+  .photo-gradient-3 { background: linear-gradient(135deg, #1E3060 0%, #3050A0 100%); }
+  .photo-gradient-4 { background: linear-gradient(135deg, #2A3A6C 0%, #4060B0 100%); }
+  .photo-gradient-5 { background: linear-gradient(135deg, #1A2A5C 0%, #2A4A8C 100%); }
+  .ai-badge {
+    position: absolute; top: -10px; right: -10px;
+    background: var(--accent); color: white; border-radius: 50%;
+    width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-family: 'Arial', sans-serif; font-weight: bold;
+  }
+  .mockup-caption { text-align: center; margin-top: 32px; font-family: 'Arial', sans-serif; font-size: 13px; color: var(--mid); }
+
+  /* HOW IT WORKS */
+  .hiw { padding: 100px 40px; max-width: 1000px; margin: 0 auto; }
+  .section-title { font-size: clamp(28px, 4vw, 44px); font-weight: normal; text-align: center; margin-bottom: 12px; color: var(--white); }
+  .section-sub { font-family: 'Arial', sans-serif; font-size: 14px; color: var(--mid); text-align: center; margin-bottom: 64px; line-height: 1.6; }
+  .steps { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; }
+  .step { flex: 1; min-width: 220px; max-width: 280px; text-align: center; }
+  .step-num {
+    width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; font-size: 18px; color: var(--accent2);
+  }
+  .step h3 { font-size: 18px; font-weight: normal; margin-bottom: 12px; color: var(--white); }
+  .step p { font-family: 'Arial', sans-serif; font-size: 14px; color: var(--mid); line-height: 1.7; }
+  .step-icon { font-size: 28px; margin-bottom: 16px; }
+
+  /* APPLE PHOTOS */
+  .apple-section {
+    background: var(--navy3); color: white; padding: 80px 40px; text-align: center;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .apple-section h2 { font-size: clamp(26px, 4vw, 40px); font-weight: normal; margin-bottom: 16px; color: var(--white); }
+  .apple-section p { font-family: 'Arial', sans-serif; font-size: 15px; line-height: 1.7; color: var(--mid); max-width: 480px; margin: 0 auto 40px; }
+  .apple-badges { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    border: 1px solid var(--steel); padding: 12px 24px;
+    font-family: 'Arial', sans-serif; font-size: 13px; letter-spacing: 1px; color: var(--light);
+    display: flex; align-items: center; gap: 8px; background: var(--navy2);
+  }
+
+  /* PRICING */
+  .pricing { padding: 100px 40px; max-width: 900px; margin: 0 auto; }
+  .plans { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-top: 56px; }
+  .plan {
+    flex: 1; min-width: 240px; max-width: 300px;
+    border: 1px solid var(--border); padding: 40px 32px;
+    position: relative; transition: transform 0.2s; background: var(--navy2);
+  }
+  .plan:hover { transform: translateY(-4px); }
+  .plan.featured { border-color: var(--accent); background: var(--navy3); }
+  .plan-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: white; padding: 4px 16px;
+    font-family: 'Arial', sans-serif; font-size: 11px; letter-spacing: 1px; white-space: nowrap;
+  }
+  .plan-name { font-family: 'Arial', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--mid); margin-bottom: 20px; }
+  .plan-price { font-size: 48px; font-weight: normal; margin-bottom: 4px; color: var(--white); }
+  .plan-price span { font-size: 18px; color: var(--mid); }
+  .plan-cadence { font-family: 'Arial', sans-serif; font-size: 13px; color: var(--mid); margin-bottom: 32px; }
+  .plan-features { list-style: none; margin-bottom: 36px; }
+  .plan-features li {
+    font-family: 'Arial', sans-serif; font-size: 14px; color: var(--light);
+    padding: 8px 0; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .plan-features li::before { content: '✓'; color: var(--accent2); font-weight: bold; }
+  .plan-btn {
+    width: 100%; padding: 14px; background: var(--accent); color: white;
+    font-family: 'Arial', sans-serif; font-size: 13px; letter-spacing: 1.5px;
+    border: none; cursor: pointer; transition: background 0.2s;
+  }
+  .plan-btn:hover { background: var(--accent2); }
+
+  /* WAITLIST */
+  .waitlist { background: var(--navy2); padding: 100px 40px; text-align: center; border-top: 1px solid var(--border); }
+  .waitlist h2 { font-size: clamp(28px, 4vw, 44px); font-weight: normal; margin-bottom: 16px; color: var(--white); }
+  .waitlist p { font-family: 'Arial', sans-serif; font-size: 15px; color: var(--mid); margin-bottom: 40px; line-height: 1.6; }
+  .waitlist-form { display: flex; gap: 12px; max-width: 460px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+  .waitlist-input {
+    flex: 1; min-width: 240px; padding: 16px 20px;
+    border: 1px solid var(--border); background: var(--navy3); color: var(--cream);
+    font-size: 14px; font-family: 'Arial', sans-serif; outline: none;
+  }
+  .waitlist-input::placeholder { color: var(--mid); }
+  .waitlist-input:focus { border-color: var(--accent); }
+  .waitlist-btn {
+    background: var(--accent); color: white; padding: 16px 28px;
+    font-family: 'Arial', sans-serif; font-size: 13px; letter-spacing: 1.5px;
+    border: none; cursor: pointer; transition: background 0.2s; white-space: nowrap;
+  }
+  .waitlist-btn:hover { background: var(--accent2); }
+  .waitlist-note { font-family: 'Arial', sans-serif; font-size: 12px; color: var(--mid); margin-top: 16px; }
+  .success-msg { display: none; font-family: 'Arial', sans-serif; font-size: 15px; color: var(--accent2); margin-top: 20px; }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 60px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    background: var(--navy);
+  }
+  .footer-logo { font-size: 18px; letter-spacing: 2px; color: var(--white); }
+  .footer-logo span { color: var(--accent2); }
+  .footer-links { display: flex; gap: 24px; font-family: 'Arial', sans-serif; font-size: 12px; color: var(--mid); }
+  .footer-copy { font-family: 'Arial', sans-serif; font-size: 12px; color: var(--mid); }
+
+  @media (max-width: 600px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hiw, .pricing { padding: 70px 24px; }
+    footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">FRAM<span>D</span></div>
+  <div class="nav-links">
+    <a href="#how">How It Works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#waitlist">Get Early Access</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">JOIN WAITLIST</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">✦ AI-Curated Photo Prints</div>
+  <h1>Your best memories,<br><em>delivered</em> to your door.</h1>
+  <p>You take thousands of photos. We pick the best ones. Every two weeks, a curated set of 5×7 prints arrives in your mailbox — no choosing required.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">JOIN THE WAITLIST</button>
+    <button class="btn-secondary" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">SEE HOW IT WORKS</button>
+  </div>
+</section>
+
+<section class="mockup-section">
+  <div class="mockup-inner">
+    <div class="mockup-label">✦ Your next delivery, curated by AI</div>
+    <div class="photo-grid">
+      <div class="photo-card">
+        <div class="photo-img photo-gradient-1">🌅</div>
+        <div class="ai-badge">✓</div>
+      </div>
+      <div class="photo-card">
+        <div class="photo-img photo-gradient-2">👨‍👩‍👧</div>
+        <div class="ai-badge">✓</div>
+      </div>
+      <div class="photo-card" style="margin-bottom:24px">
+        <div class="photo-img photo-gradient-3">🏔️</div>
+        <div class="ai-badge">✓</div>
+      </div>
+      <div class="photo-card">
+        <div class="photo-img photo-gradient-4">🎂</div>
+        <div class="ai-badge">✓</div>
+      </div>
+      <div class="photo-card">
+        <div class="photo-img photo-gradient-5">🐾</div>
+        <div class="ai-badge">✓</div>
+      </div>
+    </div>
+    <div class="mockup-caption">AI selected 7 of your favorites this week &nbsp;·&nbsp; Ships Friday, March 14</div>
+  </div>
+</section>
+
+<section class="hiw" id="how">
+  <h2 class="section-title">How Framd works</h2>
+  <p class="section-sub">Three simple steps between your camera roll and your coffee table.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">📱</div>
+      <div class="step-num">1</div>
+      <h3>Connect Apple Photos</h3>
+      <p>Link your iCloud library or choose a specific album — like Favorites. We only access what you share.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">✨</div>
+      <div class="step-num">2</div>
+      <h3>AI picks the best</h3>
+      <p>Our AI reviews your photos for composition, lighting, and moments — and selects 5–10 prints worth keeping forever.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">📬</div>
+      <div class="step-num">3</div>
+      <h3>Prints arrive at your door</h3>
+      <p>Every two weeks, a fresh set of 5×7 prints lands in your mailbox. Ready for a frame or album — no extra effort.</p>
+    </div>
+  </div>
+</section>
+
+<section class="apple-section">
+  <h2>Built for Apple Photos</h2>
+  <p>Framd connects directly to your iCloud library. Choose your Favorites album, a vacation folder, or your entire library — and let AI do the rest.</p>
+  <div class="apple-badges">
+    <div class="badge">📱 iOS App</div>
+    <div class="badge">💻 macOS</div>
+    <div class="badge">☁️ iCloud Connect</div>
+    <div class="badge">🔒 Private & Secure</div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <h2 class="section-title">Simple pricing</h2>
+  <p class="section-sub">Under $1 a day. Cancel anytime. No hidden fees.</p>
+  <div class="plans" style="max-width:1100px;margin:56px auto 0;gap:18px;">
+    <div class="plan">
+      <div class="plan-name">Monthly</div>
+      <div class="plan-price" style="font-size:38px;">$12<span>/month</span></div>
+      <div class="plan-cadence">10 prints · once a month</div>
+      <ul class="plan-features">
+        <li>10 AI-selected 5×7 prints</li>
+        <li>Apple Photos connect</li>
+        <li>Favorites album filter</li>
+        <li>Free shipping</li>
+        <li>Branded insert card</li>
+      </ul>
+      <button class="plan-btn" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">GET STARTED</button>
+    </div>
+    <div class="plan featured">
+      <div class="plan-badge">MOST POPULAR</div>
+      <div class="plan-name">Biweekly</div>
+      <div class="plan-price" style="font-size:38px;">$17<span>/delivery</span></div>
+      <div class="plan-cadence">10 prints · every 2 weeks</div>
+      <ul class="plan-features">
+        <li>10 AI-selected 5×7 prints</li>
+        <li>Apple Photos connect</li>
+        <li>Custom album filters</li>
+        <li>Free shipping</li>
+        <li>Branded insert card</li>
+        <li>Preview before it ships</li>
+      </ul>
+      <button class="plan-btn" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">GET STARTED</button>
+    </div>
+    <div class="plan" style="border-color:#7AB8F5;">
+      <div class="plan-badge" style="background:#7AB8F5;">💝 FOR FAMILY</div>
+      <div class="plan-name">Family Gift</div>
+      <div class="plan-price" style="font-size:38px;">$20<span>/recipient</span></div>
+      <div class="plan-cadence">10 prints · every 2 weeks · per address</div>
+      <ul class="plan-features">
+        <li>Multiple delivery addresses</li>
+        <li>Custom album per recipient</li>
+        <li>Ships directly to them</li>
+        <li>Gift message on first delivery</li>
+        <li>Branded insert card</li>
+        <li>Manage all from one account</li>
+      </ul>
+      <button class="plan-btn" style="background:#7AB8F5;" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">GET STARTED</button>
+    </div>
+  </div>
+</section>
+
+<section class="waitlist" id="waitlist">
+  <h2>Be the first to know</h2>
+  <p>Framd is coming soon. Join the waitlist and get early access — plus a free first delivery on us.</p>
+  <div class="waitlist-form">
+    <input class="waitlist-input" type="email" id="emailInput" placeholder="your@email.com" />
+    <button class="waitlist-btn" onclick="handleSignup()">JOIN WAITLIST</button>
+  </div>
+  <div class="waitlist-note">🔒 No spam. Unsubscribe anytime.</div>
+  <div class="success-msg" id="successMsg">🎉 You're on the list! We'll be in touch soon.</div>
+</section>
+
+<footer>
+  <div class="footer-logo">FRAM<span>D</span></div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Framd. All rights reserved.</div>
+</footer>
+
+<script>
+  function handleSignup() {
+    const email = document.getElementById('emailInput').value;
+    if (!email || !email.includes('@')) {
+      document.getElementById('emailInput').style.borderColor = '#5B9BD5';
+      document.getElementById('emailInput').focus();
+      return;
+    }
+    document.querySelector('.waitlist-form').style.display = 'none';
+    document.querySelector('.waitlist-note').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
